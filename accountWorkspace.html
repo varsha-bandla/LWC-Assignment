@@ -1,0 +1,84 @@
+<template>
+    <lightning-card title="Account Workspace" class="main-box">
+
+        
+        <div class="mb-10">
+            <lightning-button 
+                label={toggleLabel}
+                onclick={toggleDetails}
+                class="toggle-btn">
+            </lightning-button>
+        </div>
+
+      
+        <template if:true={showDetails}>
+            <div class="details-box">
+                <p><strong>Name:</strong> {accountName}</p>
+                <p><strong>Industry:</strong> {industry}</p>
+                <p><strong>Revenue:</strong> {formattedRevenue}</p>
+            </div>
+        </template>
+
+        <template if:false={showDetails}>
+            <p>Details are hidden. Click the button to show.</p>
+        </template>
+
+       
+        <h3 class="section-title">View Form</h3>
+        <div class="section-box">
+            <lightning-record-view-form 
+                record-id={recordId}
+                object-api-name="Account">
+
+                <lightning-output-field field-name="Name"></lightning-output-field>
+                <lightning-output-field field-name="Industry"></lightning-output-field>
+                <lightning-output-field field-name="AnnualRevenue"></lightning-output-field>
+            </lightning-record-view-form>
+        </div>
+
+        
+        <h3 class="section-title">Edit Form</h3>
+        <div class="section-box">
+            <lightning-record-edit-form 
+                record-id={recordId}
+                object-api-name="Account"
+                onsuccess={handleSuccess}>
+
+                <lightning-input-field field-name="Industry"></lightning-input-field>
+                <lightning-input-field field-name="AnnualRevenue"></lightning-input-field>
+                <lightning-input-field field-name="Phone"></lightning-input-field>
+                <lightning-input-field field-name="Website"></lightning-input-field>
+
+                <lightning-button type="submit" label="Save" class="mt-10"></lightning-button>
+                <lightning-button type="reset" label="Cancel" class="mt-10"></lightning-button>
+            </lightning-record-edit-form>
+        </div>
+
+        
+        <h3 class="section-title">Quick Edit Form</h3>
+        <div class="section-box">
+            <lightning-record-form
+                record-id={recordId}
+                object-api-name="Account"
+                mode="edit"
+                fields={quickFormFields}>
+            </lightning-record-form>
+        </div>
+
+       
+        <h3 class="section-title">Related Contacts</h3>
+
+        <template if:true={contacts}>
+            <template for:each={contacts} for:item="con">
+                <div key={con.id} class="contact-box">
+                    <p><strong>{con.fields.Name.value}</strong> - {con.fields.Email.value}</p>
+                </div>
+            </template>
+        </template>
+
+        <template if:false={contacts}>
+            <p>No related contacts found.</p>
+        </template>
+
+    </lightning-card>
+</template>
